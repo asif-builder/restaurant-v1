@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bonfire Pizza Kitchen — Order Online</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="images/logo.png" type="image/png" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">
+      <img src="images/logo.png" alt="Bonfire Pizza Kitchen" class="brand-logo" />
+    </a>
+    <ul class="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#features">Why Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="cart-btn" onclick="toggleCart()">
+        🛒 Cart <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#menu"     onclick="closeMobileMenu()">Menu</a>
+    <a href="#features" onclick="closeMobileMenu()">Why Us</a>
+    <a href="#contact"  onclick="closeMobileMenu()">Contact</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge" id="statusBadge">🔥 Now Open — Order Online</div>
+      <h1>Wood-Fired Pizza,<br>Made <em>Fresh</em> Daily</h1>
+      <p>From crispy crusts to loaded toppings — get restaurant-quality pizza delivered straight to your door. Fresh ingredients, bold flavors, every single time.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn-primary">🍕 Explore Menu</a>
+        <a href="#contact" class="btn-outline">📍 Find Us</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num">1000+</span>
+          <span class="stat-label">Happy Customers</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">30 min</span>
+          <span class="stat-label">Avg. Delivery</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">4.1 ⭐</span>
+          <span class="stat-label">Google Rating</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories-section" id="categories">
+    <div class="section-header">
+      <span class="section-tag">Browse by</span>
+      <h2>What Are You Craving?</h2>
+      <p>Pick a category and dive into a world of amazing flavors</p>
+    </div>
+    <div class="categories-grid" id="categoriesGrid"></div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu-section" id="menu">
+    <div class="section-header">
+      <span class="section-tag">Our Menu</span>
+      <h2>Fresh From the Kitchen</h2>
+      <p>Every dish is crafted with premium ingredients and cooked to perfection</p>
+    </div>
+    <div class="menu-toolbar">
+      <p class="menu-count">Showing <strong id="itemCount">0</strong> items</p>
+      <select class="sort-select" onchange="sortMenu(this.value)">
+        <option value="default">Sort: Default</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+        <option value="name">Name: A–Z</option>
+      </select>
+    </div>
+    <div class="menu-grid" id="menuGrid">
+      <div class="skeleton-card"><div class="skeleton skel-img"></div><div class="skel-body"><div class="skeleton skel-line short"></div><div class="skeleton skel-line long"></div></div></div>
+      <div class="skeleton-card"><div class="skeleton skel-img"></div><div class="skel-body"><div class="skeleton skel-line short"></div><div class="skeleton skel-line long"></div></div></div>
+      <div class="skeleton-card"><div class="skeleton skel-img"></div><div class="skel-body"><div class="skeleton skel-line short"></div><div class="skeleton skel-line long"></div></div></div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="features-section" id="features">
+    <div class="section-header">
+      <span class="section-tag">Why Us</span>
+      <h2>We're Different. Here's Why.</h2>
+      <p>More than just food — we deliver an experience worth savoring</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔥</div>
+        <h3>Wood-Fired Oven</h3>
+        <p>Authentic taste from our traditional wood-fired oven — every pizza, every time.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌿</div>
+        <h3>Fresh Ingredients Daily</h3>
+        <p>Every ingredient is sourced fresh every morning.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Lightning Fast Delivery</h3>
+        <p>Hot food at your door in 30 minutes or less.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💳</div>
+        <h3>Easy Payment</h3>
+        <p>Cash on delivery — simple and hassle-free.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-name">🔥 Bonfire<span>Pizza Kitchen</span></div>
+        <p>Bringing the finest wood-fired flavors straight to your doorstep — hot, fresh, and always on time.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#features">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+923001234567">📞 +92 300 1234567</a></li>
+          <li><a href="#">📍 Ghazi Rd, Jinnah Sports Complex</a></li>
+          <li><a href="#">🕒 Daily 12:00 PM – 12:00 AM</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Bonfire Pizza Kitchen. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>🛒 Your Order</h3>
+      <button class="close-btn" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="summary-row"><span>Subtotal</span><span id="subtotal">Rs. 0</span></div>
+      <div class="summary-row"><span>Delivery</span><span class="free">Free 🎉</span></div>
+      <div class="summary-row total"><span>Total</span><span id="totalAmount">Rs. 0</span></div>
+      <div class="form-group">
+        <label>Your Name <span class="required">*</span></label>
+        <input type="text" class="form-control" id="custName" placeholder="Enter your full name" />
+      </div>
+      <div class="form-group">
+        <label>Phone Number <span class="required">*</span></label>
+        <input type="tel" class="form-control" id="custPhone" placeholder="03XX-XXXXXXX" />
+      </div>
+      <div class="form-group">
+        <label>Delivery Address <span class="required">*</span></label>
+        <textarea class="form-control" id="custAddress" placeholder="House, Street, Area, City"></textarea>
+      </div>
+      <button class="whatsapp-btn" onclick="placeOrder()">📱 Order on WhatsApp</button>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <script src="main.js"></script>
+</body>
+</html>
